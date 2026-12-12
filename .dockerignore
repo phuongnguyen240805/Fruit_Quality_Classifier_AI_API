@@ -1,0 +1,12 @@
+.git
+.venv
+__pycache__
+data
+training
+runs
+*.ipynb
+.testdeps
+.downloaddeps
+datasets
+integration
+tests

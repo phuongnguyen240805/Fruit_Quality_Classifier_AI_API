@@ -1,24 +1,14 @@
-version: "3.8"
-
 services:
-  # ── Flask AI Backend (CNN Model + Grad-CAM)
   ai-backend:
-    build:
-      context: .
-    container_name: fruit-ai-backend
+    build: .
     ports:
-      - "5000:5000"      # Next.js gọi http://localhost:5000/api/predict
-    volumes:
-      # Mount source code để hot-reload khi chỉnh sửa (không cần rebuild)
-      - .:/app
+      - "127.0.0.1:5000:5000"
     environment:
-      - FLASK_ENV=development
-      - FLASK_DEBUG=1
+      MODEL_CONFIG: /app/models/legacy.json
     restart: unless-stopped
-    # Health check: Docker tự kiểm tra container còn sống không
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:5000/api/health"]
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/api/health', timeout=10)"]
       interval: 30s
-      timeout: 10s
+      timeout: 15s
       retries: 3
-      start_period: 60s   # TF cần ~30-60s để load mô hình lần đầu
+      start_period: 90s

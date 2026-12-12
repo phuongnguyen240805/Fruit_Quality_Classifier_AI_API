@@ -1,0 +1,20 @@
+{
+  "fruit": {
+    "path": "../local_fruit_final.h5",
+    "version": "legacy-fruit-3-unverified",
+    "labels": ["apple", "banana", "orange"],
+    "input_size": [100, 100],
+    "preprocessing": "raw_rgb",
+    "review_required": true
+  },
+  "quality": {
+    "path": "../local_rotten_lr2_final.h5",
+    "version": "legacy-quality-unverified",
+    "labels": ["rotten", "fresh"],
+    "sigmoid_positive_label": "fresh",
+    "supported_fruits": ["apple", "banana", "orange"],
+    "input_size": [100, 100],
+    "preprocessing": "raw_rgb",
+    "review_required": true
+  }
+}

@@ -1,0 +1,3 @@
+# Extra packages for python -m training.run (TensorFlow provided by base image)
+-r requirements.txt
+scikit-learn==1.3.2
