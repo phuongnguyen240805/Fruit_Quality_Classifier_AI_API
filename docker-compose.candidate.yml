@@ -1,0 +1,6 @@
+services:
+  ai-backend:
+    environment:
+      MODEL_CONFIG: /app/models/candidate-v1/candidate.json
+    volumes:
+      - ./models/candidate-v1:/app/models/candidate-v1:ro

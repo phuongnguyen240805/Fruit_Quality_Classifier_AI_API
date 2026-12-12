@@ -93,3 +93,15 @@ Workflow `Five-fruit exploratory training` tải lại dữ liệu công khai, g
 Artifact giữ 14 ngày gồm hai model, metadata, lịch sử, metrics và bằng chứng dữ liệu. Ảnh gốc tải lại từ nguồn, không commit vào Git.
 
 Training CI and Docker use Python 3.11: Keras 2.16 random seed initialization uses an integer-valued float that Python 3.12 rejects. Python 3.12 is used only for the dependency-free local checks.
+
+## Kết quả ứng viên đã huấn luyện
+
+Hai mô hình ứng viên năm loại đã train và qua kiểm thử suy luận/Grad-CAM trên Linux. Xem `reports/exploratory-v1/README.md` và JSON metrics để biết kết quả từng loại, hạn chế nhóm ảnh và checksum.
+
+Cài artifact bằng `python -m training.install_candidate <archive.zip>`. Chạy thử API riêng:
+
+```
+docker compose -f docker-compose.yml -f docker-compose.candidate.yml up --build -d
+```
+
+Chế độ này bật mô hình thăm dò có yêu cầu xác nhận; `models/legacy.json` vẫn là mặc định nếu không dùng override.

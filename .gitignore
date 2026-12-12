@@ -69,3 +69,4 @@ logs/
 /runs/
 /.testdeps/
 /.downloaddeps/
+/models/candidate-v1/
