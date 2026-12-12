@@ -84,3 +84,10 @@ Nhóm tests kiểm tra hợp đồng/dữ liệu và HTTP với inference stub. 
 CI chạy cả hai nhóm trên Linux. Trên máy Windows hiện tại, Application Control chặn TensorFlow native DLL; không có kết quả train hoặc kiểm thử suy luận local được công bố.
 
 Notebook cũ giữ làm tài liệu tham khảo, không dùng làm pipeline train mới do đường dẫn và tiền xử lý không nhất quán.
+## Thí nghiệm trên GitHub Actions
+
+Workflow `Five-fruit exploratory training` tải lại dữ liệu công khai, giữ checksum, lọc trùng, chia nhóm tạm thời và train hai mô hình ứng viên năm loại. Chạy tự động khi cập nhật chính file workflow trên nhánh triển khai; có thể chạy thủ công sau khi workflow có trên default branch.
+
+Đây là thí nghiệm thăm dò: giữ `review_required=true`, đánh giá validation, lưu cờ `provisional_groups=true`, chưa chạy test độc lập hoặc thay cấu hình phục vụ. Nhóm gần trùng và mẫu thối đen trên cây cần được xem xét trước khi kết luận khả năng áp dụng sau thu hoạch.
+
+Artifact giữ 14 ngày gồm hai model, metadata, lịch sử, metrics và bằng chứng dữ liệu. Ảnh gốc tải lại từ nguồn, không commit vào Git.

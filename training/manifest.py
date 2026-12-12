@@ -76,14 +76,26 @@ def assign_splits(rows, seed=42):
         strata[(members[0]['fruit_type'], qualities)].append(group)
     rng = random.Random(seed)
     for keys in strata.values():
-        keys.sort()
         rng.shuffle(keys)
+        # Allocate by image count rather than group count. Large near-duplicate
+        # groups stay intact and otherwise distort the intended 70/15/15 split.
+        keys.sort(key=lambda key: -len(groups[key]))
         if len(keys) < 3:
-            raise ValueError('At least three independent groups per fruit/quality stratum are needed')
-        val_count = max(1, round(len(keys) * .15))
-        test_count = max(1, round(len(keys) * .15))
-        for index, group in enumerate(keys):
-            split = 'val' if index < val_count else 'test' if index < val_count + test_count else 'train'
+            for group in keys:
+                for row in groups[group]:
+                    row['split'] = 'train'
+            continue
+        total = sum(len(groups[key]) for key in keys)
+        targets = {'train': total * .7, 'val': total * .15, 'test': total * .15}
+        allocated = {key: 0 for key in targets}
+        for group in keys:
+            size = len(groups[group])
+            def benefit(split):
+                target = targets[split]
+                before = target - allocated[split]
+                return (before ** 2 - (before - size) ** 2) / max(target, 1)
+            split = max(targets, key=benefit)
+            allocated[split] += size
             for row in groups[group]:
                 row['split'] = split
     return rows
