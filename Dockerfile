@@ -1,17 +1,8 @@
-# Sử dụng ảnh TensorFlow pre-built làm base image để không cần tải/biên dịch TensorFlow
-FROM tensorflow/tensorflow:2.13.0
-
+FROM python:3.11-slim
+ENV TF_USE_LEGACY_KERAS=1
 WORKDIR /app
-
-# Copy requirements trước để tận dụng Docker cache layer
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-
-# Copy toàn bộ source code
 COPY . .
-
-# Expose port Flask
 EXPOSE 5000
-
-# Chạy Flask bằng python trực tiếp
-CMD ["python", "app.py"]
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "1", "--threads", "2", "--timeout", "120", "app:app"]

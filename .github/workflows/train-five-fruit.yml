@@ -1,0 +1,62 @@
+name: Five-fruit exploratory training
+on:
+  push:
+    branches: ['codex/fruit-quality-expansion']
+    paths: ['.github/workflows/train-five-fruit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    env:
+      TF_USE_LEGACY_KERAS: '1'
+      TF_CPP_MIN_LOG_LEVEL: '2'
+      OMP_NUM_THREADS: '2'
+      TF_NUM_INTRAOP_THREADS: '2'
+      TF_NUM_INTEROP_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install -r requirements-training.txt
+      - uses: actions/cache@v4
+        with:
+          path: |
+            datasets/raw
+            datasets/sources
+          key: fruit-originals-v1-${{ hashFiles('training/fetch_public.py') }}
+      - name: Download original licensed images and preserve checksums
+        run: python -m training.fetch_public
+      - name: Deduplicate and group candidate images
+        run: |
+          python -m training.curate
+          python -m training.manifest datasets/candidate-manifest.csv --split --output datasets/experiment.csv
+      - name: Train five-fruit classifier candidate
+        run: python -m training.run train --manifest datasets/experiment.csv --task fruit --output runs/exploratory --version fruit-5-exploratory-v1 --epochs 5 --fine-tune-epochs 0 --allow-provisional-groups
+      - name: Train quality candidate
+        run: python -m training.run train --manifest datasets/experiment.csv --task quality --output runs/exploratory --version quality-5-exploratory-v1 --epochs 5 --fine-tune-epochs 0 --allow-provisional-groups
+      - name: Validation metrics only; physical-fruit independence remains unverified
+        run: |
+          python -m training.run evaluate --manifest datasets/experiment.csv --task fruit --output runs/exploratory --version fruit-5-exploratory-v1 --model runs/exploratory/fruit.keras --split val --allow-provisional-groups
+          python -m training.run evaluate --manifest datasets/experiment.csv --task quality --output runs/exploratory --version quality-5-exploratory-v1 --model runs/exploratory/quality.keras --split val --allow-provisional-groups
+      - name: Assemble candidate metadata and smoke-test five-class inference
+        run: |
+          python -m training.bundle --run-dir runs/exploratory
+          MODEL_CONFIG=runs/exploratory/candidate.json python -m training.smoke_candidate --manifest datasets/experiment.csv --output runs/exploratory/inference-smoke.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: five-fruit-exploratory-models-and-evidence
+          retention-days: 14
+          path: |
+            runs/exploratory/
+            datasets/curation-report.json
+            datasets/download-summary.json
+            datasets/candidate-manifest.csv
+            datasets/experiment.csv
+            datasets/previews/
+            datasets/sources/*attribution.json

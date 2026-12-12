@@ -1,0 +1,177 @@
+[
+  {
+    "expected_fruit": "apple",
+    "success": true,
+    "fruit_predictions": {
+      "apple": 90.315,
+      "banana": 0.12,
+      "orange": 9.316,
+      "mango": 0.211,
+      "dragon_fruit": 0.037
+    },
+    "quality_predictions": {
+      "fresh": 57.833,
+      "rotten": 42.167
+    },
+    "best_fruit": "apple",
+    "best_fruit_confidence": 90.315,
+    "quality_status": "fresh",
+    "quality_confidence": 57.833,
+    "heatmap_target": "fresh",
+    "review_required": true,
+    "review_reasons": [
+      "model_not_validated"
+    ],
+    "model_versions": {
+      "fruit": "fruit-5-exploratory-v1",
+      "quality": "quality-5-exploratory-v1"
+    },
+    "supported_fruits": [
+      "apple",
+      "banana",
+      "orange",
+      "mango",
+      "dragon_fruit"
+    ]
+  },
+  {
+    "expected_fruit": "banana",
+    "success": true,
+    "fruit_predictions": {
+      "apple": 0.003,
+      "banana": 99.993,
+      "orange": 0.001,
+      "mango": 0.002,
+      "dragon_fruit": 0.0
+    },
+    "quality_predictions": {
+      "fresh": 3.733,
+      "rotten": 96.267
+    },
+    "best_fruit": "banana",
+    "best_fruit_confidence": 99.993,
+    "quality_status": "rotten",
+    "quality_confidence": 96.267,
+    "heatmap_target": "rotten",
+    "review_required": true,
+    "review_reasons": [
+      "model_not_validated"
+    ],
+    "model_versions": {
+      "fruit": "fruit-5-exploratory-v1",
+      "quality": "quality-5-exploratory-v1"
+    },
+    "supported_fruits": [
+      "apple",
+      "banana",
+      "orange",
+      "mango",
+      "dragon_fruit"
+    ]
+  },
+  {
+    "expected_fruit": "orange",
+    "success": true,
+    "fruit_predictions": {
+      "apple": 1.622,
+      "banana": 0.543,
+      "orange": 97.772,
+      "mango": 0.053,
+      "dragon_fruit": 0.009
+    },
+    "quality_predictions": {
+      "fresh": 90.988,
+      "rotten": 9.012
+    },
+    "best_fruit": "orange",
+    "best_fruit_confidence": 97.772,
+    "quality_status": "fresh",
+    "quality_confidence": 90.988,
+    "heatmap_target": "fresh",
+    "review_required": true,
+    "review_reasons": [
+      "model_not_validated"
+    ],
+    "model_versions": {
+      "fruit": "fruit-5-exploratory-v1",
+      "quality": "quality-5-exploratory-v1"
+    },
+    "supported_fruits": [
+      "apple",
+      "banana",
+      "orange",
+      "mango",
+      "dragon_fruit"
+    ]
+  },
+  {
+    "expected_fruit": "mango",
+    "success": true,
+    "fruit_predictions": {
+      "apple": 0.144,
+      "banana": 0.031,
+      "orange": 0.104,
+      "mango": 99.72,
+      "dragon_fruit": 0.0
+    },
+    "quality_predictions": {
+      "fresh": 99.545,
+      "rotten": 0.455
+    },
+    "best_fruit": "mango",
+    "best_fruit_confidence": 99.72,
+    "quality_status": "fresh",
+    "quality_confidence": 99.545,
+    "heatmap_target": "fresh",
+    "review_required": true,
+    "review_reasons": [
+      "model_not_validated"
+    ],
+    "model_versions": {
+      "fruit": "fruit-5-exploratory-v1",
+      "quality": "quality-5-exploratory-v1"
+    },
+    "supported_fruits": [
+      "apple",
+      "banana",
+      "orange",
+      "mango",
+      "dragon_fruit"
+    ]
+  },
+  {
+    "expected_fruit": "dragon_fruit",
+    "success": true,
+    "fruit_predictions": {
+      "apple": 0.004,
+      "banana": 0.018,
+      "orange": 0.001,
+      "mango": 0.0,
+      "dragon_fruit": 99.977
+    },
+    "quality_predictions": {
+      "fresh": 0.402,
+      "rotten": 99.598
+    },
+    "best_fruit": "dragon_fruit",
+    "best_fruit_confidence": 99.977,
+    "quality_status": "rotten",
+    "quality_confidence": 99.598,
+    "heatmap_target": "rotten",
+    "review_required": true,
+    "review_reasons": [
+      "model_not_validated"
+    ],
+    "model_versions": {
+      "fruit": "fruit-5-exploratory-v1",
+      "quality": "quality-5-exploratory-v1"
+    },
+    "supported_fruits": [
+      "apple",
+      "banana",
+      "orange",
+      "mango",
+      "dragon_fruit"
+    ]
+  }
+]

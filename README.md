@@ -1,93 +1,107 @@
-# Healthy Fruit Lead App 
-## Table of Content
-* [Demo](#demo)
-* [Overview](#overview)
-* [Motivation/Purpose](#Motivation/Purpose)
-* [Technical Aspect](#technical-aspect)
-* [Data collection](#data-collection)
-* [Installation](#installation) 
-* [Run](#run)
-* [Deployement on Heroku](#deployement-on-heroku)
-* [Directory Tree](#directory-tree)
-* [Technologies Used](#technologies-used)
-* [Team](#team)
-* [License](#license)
+# Fruit Quality Classifier — AI API và huấn luyện năm loại
 
-## Demo
-Link:<br> https://fruit-classifier-quality-check.herokuapp.com
-<br>
-<br>
- <img target="_blank" src="https://user-images.githubusercontent.com/64481847/88918432-0dabc400-d287-11ea-9be6-8188eca807f0.gif" width="800px">
+Nhánh: `codex/fruit-quality-expansion`.
+Mục tiêu: `apple`, `banana`, `orange`, `mango`, `dragon_fruit`, cùng phân loại chất lượng `fresh`/`rotten`.
 
+**Trạng thái phục vụ mặc định:** hai H5 cũ, ba loại táo/chuối/cam; preprocessing và hiệu năng chưa được xác minh lại. Mọi kết quả cần người kiểm tra xác nhận. Không gán nhãn hoặc phần trăm theo tên file, màu ảnh hay lựa chọn của người dùng.
 
-![](https://forthebadge.com/images/badges/made-with-python.svg) [![forthebadge](https://forthebadge.com/images/badges/validated-html5.svg)](https://forthebadge.com)
+## Runtime
 
+Python 3.10–3.11, TensorFlow 2.16.2, `tf-keras==2.16.0`. Keras 2 được chọn trước khi import TensorFlow để tương thích mô hình H5 cũ. Theo hướng dẫn chính thức: https://blog.tensorflow.org/2024/03/whats-new-in-tensorflow-216.html
 
-## Overview
-* **Simple Flask app fitted with Deep Conv. neural network model which is able to distinguish between real world images of Apples, Bananas, Oranges with predicting weather the fruit in image is Fresh or Rotten with respective probabilities.**<br>
-* **Data to train this DNN is collected in (`/data`) folder, which is done with the help of google search and downloading each image from it. This section is more explored in  'Data collection' topic below**
-
-## Motivation/Purpose
-After completing the 4th course(CNN) of deep learning specialization. I was super excited to implement the knowledge I gained in practical and productional way by doing an **end to end project** with following purposes.
-1. This application/technique can be applied to **material selection procedure** in productional sector of companies making... 
-<ul>
-	<li>Fruit juices</li>
-	<li>Pickles</li>
-	<li>Tomato sauces</li>
-	<li>etc. in commercial scale.</li>
-</ul>
-2.  Want to give enlightenment to beginners in learning flask as well as to train DNN and hypertune it to get better performance !<br>
-3. Want to make more advancement in this project to serve the dealers who work in food checking & transportation, So they can monitor/check the condition of their stock at any time they want.
-
-## Technical Aspect
-#### This project is divided into Four major parts:
-1. Train deep CNN model from **kaggle** on basic and clear images of our targets which I want to classify.
-**Purpose behind this approach is to let our model figure out the basic lines, curves, edges, etc first and then retrain it
-for classifying my target on real world images!!**
-
-2. Retraining model on real world data/images and hypertune it for better performance.
-3. Setting up Frontend for website.
-4. Building and hosting a Flask web app on Heroku(Platform as a service)
-
-## Data collection
-As we know *data* is building block of Data science!<br>
-I had collected around 400+ unique images of fruits and 400+ images of for quality detection. You can download it for your project from 
-(`/data`) folder.<br>
-<div class="row">
-  <div class="col">
-     <img target="_blank" src="https://user-images.githubusercontent.com/64481847/89262299-0ac91e80-d64d-11ea-9138-6dd297806f96.jpg" width=400>
-  </div>
-  <div class="col">
-        <img target="_blank" src="https://user-images.githubusercontent.com/64481847/89262116-cf2e5480-d64c-11ea-8157-eef2aea3b817.jpg" width=400>
-  </div>
-</div>
-
-
-
-
-## Installation
-The Code is written in Python 3.7 in an anaconda environment. For anaconda instalation click <a href="https://www.anaconda.com/products/individual">here</a>.To make new environment in anaconda run following commands in your **Anaconda Prompt**.
 ```
-conda create -n your_env_name python=3.7.x
-```
-## Run
-After successfully creating anaconda environment, install the required packages and libraries by running this command in the project directory after cloning the repository:
-```
-pip install -r requirements.txt
-```
-then by running the following command, it will host this page in your local port and will also give you local link, which you can put in any web browser.
-```
+python -m venv .venv
+# Activate your virtual environment
+pip install -r requirements-training.txt
 python app.py
-``` 
+```
 
-## Deployement on Heroku
-Vist <a href="Deployement on Heroku">here</a> for details.
+Hoặc `docker compose up --build` cho riêng API. Production dùng gunicorn một worker, hai thread, debug tắt; inference/Grad-CAM được serialize để giới hạn sử dụng tài nguyên.
+Compose trong repo web đã nối cả web/MySQL/AI.
 
-## Directory tree
-------
+## Hợp đồng API
 
+- `GET /api/health`: trạng thái nạp mô hình, nhãn thực tế, nhãn chất lượng hỗ trợ, phiên bản và yêu cầu review. Trả 503 nếu không nạp được mô hình.
+- `POST /api/predict`: multipart `file`, tùy chọn `crop_type` là loại dự kiến. Không dùng tên file để chọn nhãn, không ép đầu ra theo crop_type.
+- Ảnh JPEG/PNG/WEBP, tối đa 10 MB và giới hạn pixel để tránh ảnh giải nén quá lớn.
+- `422`: ảnh/loại yêu cầu không hợp lệ. `413`: quá dung lượng. `503`: suy luận không sẵn sàng.
+- Các trường thêm: `model_versions`, `supported_fruits`, `review_required`, `review_reasons`, `heatmap_target`.
+- Grad-CAM giải thích lớp chất lượng được dự đoán; sigmoid dùng score hoặc phần bù theo mapping metadata.
 
-## Technologies Used
-<img target="_blank" src="https://blog.keras.io/img/keras-tensorflow-logo.jpg" width=400>
-<br><img target="_blank" src="https://flask.palletsprojects.com/en/1.1.x/_images/flask-logo.png" width=270><img target="_blank" src="https://number1.co.za/wp-content/uploads/2017/10/gunicorn_logo-300x85.png" width=280><img target="_blank" src="https://kazoo.jp/wpkazoo2019/wp-content/uploads/2018/05/bootstrap4.png" width=270>
+`MODEL_CONFIG` trỏ tới JSON có hai mục `fruit` và `quality`, mỗi mục có path/version/labels/input_size/preprocessing/review_required. Xem `models/legacy.json`.
+Mô hình mới nhúng phép chuẩn hóa MobileNet vào graph và nhận RGB 0–255. Các nhãn/lớp đầu ra phải khớp metadata. Đường dẫn model tính từ thư mục config.
 
+## Nguồn dữ liệu Internet
+
+Xem `docs/DATA_SOURCES.md` để biết giấy phép, tác giả và mapping nhãn. Tải lại có checksum:
+
+```
+python -m training.fetch_public
+python -m training.curate
+```
+
+Ảnh/metadata tải về nằm ở `datasets/` (không commit ảnh vào Git). Công cụ giữ ảnh gốc, bỏ bản balanced/augmentation và không lấy ảnh lá/cành.
+`candidate-manifest.csv` và contact sheet là dữ liệu cần kiểm tra, không phải chứng nhận nhóm quả đã được xác minh. Perceptual hash chỉ hỗ trợ tìm ảnh gần trùng; cùng quả chụp khác góc vẫn có thể bị tách nhóm.
+
+## Quy trình dữ liệu
+
+1. Kiểm tra contact sheet, nhãn và file không phù hợp.
+2. Sửa `group_id` để ảnh cùng quả/phiên chụp cùng nhóm; ghi `group_method=human_reviewed` khi đã kiểm tra thực sự. Không đổi trạng thái này chỉ để vượt kiểm tra.
+3. Giữ nguồn dữ liệu, mapping nhãn và checksum.
+4. Chia tập một lần, cố định trước huấn luyện:
+
+```
+python -m training.manifest datasets/candidate-manifest.csv --split --output datasets/experiment.csv
+python -m training.manifest datasets/experiment.csv
+```
+
+Mặc định cần đủ năm loại × hai chất lượng trong cả train/val/test. Ảnh trùng byte, nhóm đi qua nhiều tập hoặc thiếu nhãn sẽ làm audit thất bại. Tăng cường ảnh chỉ áp dụng train.
+
+## Huấn luyện và đánh giá
+
+```
+python -m training.run train --manifest datasets/experiment.csv --task fruit --output runs/experiment-01 --version fruit-5-v1
+python -m training.run train --manifest datasets/experiment.csv --task quality --output runs/experiment-01 --version quality-5-v1
+python -m training.run evaluate --manifest datasets/experiment.csv --task fruit --output runs/experiment-01 --version fruit-5-v1 --model runs/experiment-01/fruit.keras --split val
+python -m training.run evaluate --manifest datasets/experiment.csv --task quality --output runs/experiment-01 --version quality-5-v1 --model runs/experiment-01/quality.keras --split val
+```
+
+Sau khi chốt cấu hình bằng validation, chạy lệnh evaluate tương ứng với `--split test`. Không dùng test để tiếp tục lựa chọn mô hình rồi gọi đó là đánh giá độc lập.
+Đầu ra: `.keras`, metadata nhãn/preprocessing, lịch sử train, SHA-256 mô hình/manifest, confusion matrix, precision/recall/F1, kết quả chất lượng theo từng loại và thời gian gồm I/O.
+
+Nếu chủ động chạy thí nghiệm sơ bộ với nhóm hash chưa được xác minh, phải thêm `--allow-provisional-groups` vào train/evaluate. Báo cáo lưu cờ provisional; không trình bày số đo này như kiểm tra độc lập theo quả vật lý. Mô hình ứng viên vẫn bắt buộc review.
+
+Không có script nào tự bật xoài/thanh long hoặc sửa cấu hình legacy sau khi train. Chỉ tạo config phục vụ mới sau khi kiểm tra đủ hai mô hình và báo cáo đánh giá; khai báo path tương đối chính xác và giữ `review_required=true`.
+
+## Kiểm thử
+
+```
+python -m unittest discover -s tests -v
+python -m unittest discover -s integration -v
+```
+
+Nhóm tests kiểm tra hợp đồng/dữ liệu và HTTP với inference stub. Nhóm integration dùng TensorFlow và H5 thật, kiểm tra khả năng chạy, không chứng minh accuracy.
+CI chạy cả hai nhóm trên Linux. Trên máy Windows hiện tại, Application Control chặn TensorFlow native DLL; không có kết quả train hoặc kiểm thử suy luận local được công bố.
+
+Notebook cũ giữ làm tài liệu tham khảo, không dùng làm pipeline train mới do đường dẫn và tiền xử lý không nhất quán.
+## Thí nghiệm trên GitHub Actions
+
+Workflow `Five-fruit exploratory training` tải lại dữ liệu công khai, giữ checksum, lọc trùng, chia nhóm tạm thời và train hai mô hình ứng viên năm loại. Chạy tự động khi cập nhật chính file workflow trên nhánh triển khai; có thể chạy thủ công sau khi workflow có trên default branch.
+
+Đây là thí nghiệm thăm dò: giữ `review_required=true`, đánh giá validation, lưu cờ `provisional_groups=true`, chưa chạy test độc lập hoặc thay cấu hình phục vụ. Nhóm gần trùng và mẫu thối đen trên cây cần được xem xét trước khi kết luận khả năng áp dụng sau thu hoạch.
+
+Artifact giữ 14 ngày gồm hai model, metadata, lịch sử, metrics và bằng chứng dữ liệu. Ảnh gốc tải lại từ nguồn, không commit vào Git.
+
+Training CI and Docker use Python 3.11: Keras 2.16 random seed initialization uses an integer-valued float that Python 3.12 rejects. Python 3.12 is used only for the dependency-free local checks.
+
+## Kết quả ứng viên đã huấn luyện
+
+Hai mô hình ứng viên năm loại đã train và qua kiểm thử suy luận/Grad-CAM trên Linux. Xem `reports/exploratory-v1/README.md` và JSON metrics để biết kết quả từng loại, hạn chế nhóm ảnh và checksum.
+
+Cài artifact bằng `python -m training.install_candidate <archive.zip>`. Chạy thử API riêng:
+
+```
+docker compose -f docker-compose.yml -f docker-compose.candidate.yml up --build -d
+```
+
+Chế độ này bật mô hình thăm dò có yêu cầu xác nhận; `models/legacy.json` vẫn là mặc định nếu không dùng override.

@@ -1,12 +1,10 @@
-# ======================================================
-# Flask AI Backend - Extra dependencies for TensorFlow Base Image
-# ======================================================
-
+# Python 3.10-3.11 for Keras 2 training. Keras 2 preserves compatibility with the legacy H5 models.
+tensorflow==2.16.2
+tf-keras==2.16.0
+numpy==1.26.4
 Flask==2.3.3
 flask-cors==4.0.0
 Werkzeug==2.3.7
-Pillow==10.0.1
-matplotlib==3.7.3
-gunicorn==21.2.0
-requests==2.31.0
-python-dateutil==2.8.2
+Pillow==10.4.0
+gunicorn==22.0.0; sys_platform != 'win32'
+requests==2.32.3
