@@ -11,7 +11,6 @@ import threading
 import requests
 
 _local = threading.local()
-from urllib.request import Request, urlopen
 
 SOURCES = [
     {'id': '6ps7gtp2wg', 'version': 1, 'folder': '2539cae0-aadd-46a7-b856-f8602c02eda8', 'name': 'mango-fresh', 'fruit': 'mango', 'label': 'fresh'},

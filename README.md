@@ -7,7 +7,7 @@ Mục tiêu: `apple`, `banana`, `orange`, `mango`, `dragon_fruit`, cùng phân l
 
 ## Runtime
 
-Python 3.10–3.12, TensorFlow 2.16.2, `tf-keras==2.16.0`. Keras 2 được chọn trước khi import TensorFlow để tương thích mô hình H5 cũ. Theo hướng dẫn chính thức: https://blog.tensorflow.org/2024/03/whats-new-in-tensorflow-216.html
+Python 3.10–3.11, TensorFlow 2.16.2, `tf-keras==2.16.0`. Keras 2 được chọn trước khi import TensorFlow để tương thích mô hình H5 cũ. Theo hướng dẫn chính thức: https://blog.tensorflow.org/2024/03/whats-new-in-tensorflow-216.html
 
 ```
 python -m venv .venv
@@ -91,3 +91,5 @@ Workflow `Five-fruit exploratory training` tải lại dữ liệu công khai, g
 Đây là thí nghiệm thăm dò: giữ `review_required=true`, đánh giá validation, lưu cờ `provisional_groups=true`, chưa chạy test độc lập hoặc thay cấu hình phục vụ. Nhóm gần trùng và mẫu thối đen trên cây cần được xem xét trước khi kết luận khả năng áp dụng sau thu hoạch.
 
 Artifact giữ 14 ngày gồm hai model, metadata, lịch sử, metrics và bằng chứng dữ liệu. Ảnh gốc tải lại từ nguồn, không commit vào Git.
+
+Training CI and Docker use Python 3.11: Keras 2.16 random seed initialization uses an integer-valued float that Python 3.12 rejects. Python 3.12 is used only for the dependency-free local checks.

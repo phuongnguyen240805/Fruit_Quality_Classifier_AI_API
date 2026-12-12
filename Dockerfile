@@ -1,4 +1,4 @@
-FROM python:3.12-slim
+FROM python:3.11-slim
 ENV TF_USE_LEGACY_KERAS=1
 WORKDIR /app
 COPY requirements.txt .

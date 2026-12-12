@@ -20,9 +20,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.11'
           cache: pip
       - run: pip install -r requirements-training.txt
+      - uses: actions/cache@v4
+        with:
+          path: |
+            datasets/raw
+            datasets/sources
+          key: fruit-originals-v1-${{ hashFiles('training/fetch_public.py') }}
       - name: Download original licensed images and preserve checksums
         run: python -m training.fetch_public
       - name: Deduplicate and group candidate images
@@ -37,6 +43,10 @@ jobs:
         run: |
           python -m training.run evaluate --manifest datasets/experiment.csv --task fruit --output runs/exploratory --version fruit-5-exploratory-v1 --model runs/exploratory/fruit.keras --split val --allow-provisional-groups
           python -m training.run evaluate --manifest datasets/experiment.csv --task quality --output runs/exploratory --version quality-5-exploratory-v1 --model runs/exploratory/quality.keras --split val --allow-provisional-groups
+      - name: Assemble candidate metadata and smoke-test five-class inference
+        run: |
+          python -m training.bundle --run-dir runs/exploratory
+          MODEL_CONFIG=runs/exploratory/candidate.json python -m training.smoke_candidate --manifest datasets/experiment.csv --output runs/exploratory/inference-smoke.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

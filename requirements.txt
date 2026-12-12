@@ -1,4 +1,4 @@
-# Python 3.10-3.12. Keras 2 preserves compatibility with the legacy H5 models.
+# Python 3.10-3.11 for Keras 2 training. Keras 2 preserves compatibility with the legacy H5 models.
 tensorflow==2.16.2
 tf-keras==2.16.0
 numpy==1.26.4

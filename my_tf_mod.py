@@ -1,5 +1,6 @@
 """Inference with explicit label order, preprocessing and model provenance."""
 import base64
+import hashlib
 from io import BytesIO
 import json
 import os
@@ -28,7 +29,10 @@ def load_models():
             loaded = {}
             for task in ('fruit', 'quality'):
                 spec = validate_spec(config[task], task)
-                model = tf.keras.models.load_model(resolve_model_path(config_path, spec['path']), compile=False)
+                model_path = resolve_model_path(config_path, spec['path'])
+                if spec.get('model_sha256') and hashlib.sha256(model_path.read_bytes()).hexdigest() != spec['model_sha256']:
+                    raise ValueError(f'{task} model checksum mismatch')
+                model = tf.keras.models.load_model(model_path, compile=False)
                 height, width = spec['input_size']
                 if tuple(model.input_shape[1:]) != (height, width, 3):
                     raise ValueError(f'{task} input shape does not match metadata')

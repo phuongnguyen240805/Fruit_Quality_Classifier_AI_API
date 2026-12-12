@@ -50,6 +50,19 @@ class ManifestTests(unittest.TestCase):
             self.assertEqual(len({r['split'] for r in rows if r['group_id'] == str(group)}), 1)
         self.assertEqual({r['split'] for r in rows}, {'train', 'val', 'test'})
 
+    def test_large_group_goes_to_train_without_splitting_views(self):
+        rows = [dict(fruit_type='mango', quality_label='fresh', group_id='large', split='') for _ in range(100)]
+        rows.extend(dict(fruit_type='mango', quality_label='fresh', group_id=str(i), split='') for i in range(100))
+        assign_splits(rows)
+        self.assertEqual({r['split'] for r in rows if r['group_id'] == 'large'}, {'train'})
+        counts = {split: sum(r['split'] == split for r in rows) for split in ('train', 'val', 'test')}
+        self.assertEqual(counts, {'train': 140, 'val': 30, 'test': 30})
+
+    def test_rare_mixed_quality_group_stays_in_train(self):
+        rows = [dict(fruit_type='apple', quality_label=quality, group_id='same-fruit', split='') for quality in ('fresh', 'rotten')]
+        assign_splits(rows)
+        self.assertEqual({r['split'] for r in rows}, {'train'})
+
     def test_missing_new_fruits_cannot_pass_audit(self):
         report = audit([])
         self.assertFalse(report['ready'])
