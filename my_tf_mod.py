@@ -24,7 +24,7 @@ def load_models():
     global _models
     with _lock:
         if _models is None:
-            config_path = Path(os.environ.get('MODEL_CONFIG', Path(__file__).parent / 'models/legacy.json'))
+            config_path = Path(os.environ.get('MODEL_CONFIG', Path(__file__).parent / 'models/candidate-v1/candidate.json'))
             config = json.loads(config_path.read_text(encoding='utf-8-sig'))
             loaded = {}
             for task in ('fruit', 'quality'):

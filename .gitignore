@@ -69,4 +69,5 @@ logs/
 /runs/
 /.testdeps/
 /.downloaddeps/
-/models/candidate-v1/
+!/models/candidate-v1/fruit.keras
+!/models/candidate-v1/quality.keras

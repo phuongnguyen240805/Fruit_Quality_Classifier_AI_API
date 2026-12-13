@@ -1,0 +1,99 @@
+{
+  "task": "fruit",
+  "split": "val",
+  "version": "fruit-5-exploratory-v1",
+  "model_sha256": "41939c4cfe326eb087ddb440b2fc72a88fd83d3542339699afdf65b2e59a1435",
+  "manifest_sha256": "e7b05debc31cabbf4f5b84b3ae0a452c4bc10b32a9cba732ce3351722b513044",
+  "provisional_groups": true,
+  "samples": 372,
+  "seconds_per_image_including_io": 0.02531050374193547,
+  "labels": [
+    "apple",
+    "banana",
+    "orange",
+    "mango",
+    "dragon_fruit"
+  ],
+  "confusion_matrix": [
+    [
+      18,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      21,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      19,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      237,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      75
+    ]
+  ],
+  "report": {
+    "apple": {
+      "precision": 0.9473684210526315,
+      "recall": 0.9473684210526315,
+      "f1-score": 0.9473684210526315,
+      "support": 19.0
+    },
+    "banana": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 21.0
+    },
+    "orange": {
+      "precision": 0.95,
+      "recall": 0.95,
+      "f1-score": 0.9500000000000001,
+      "support": 20.0
+    },
+    "mango": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 237.0
+    },
+    "dragon_fruit": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 75.0
+    },
+    "accuracy": 0.9946236559139785,
+    "macro avg": {
+      "precision": 0.9794736842105263,
+      "recall": 0.9794736842105263,
+      "f1-score": 0.9794736842105263,
+      "support": 372.0
+    },
+    "weighted avg": {
+      "precision": 0.9946236559139785,
+      "recall": 0.9946236559139785,
+      "f1-score": 0.9946236559139785,
+      "support": 372.0
+    }
+  }
+}

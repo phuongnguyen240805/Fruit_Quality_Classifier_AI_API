@@ -1,0 +1,188 @@
+{
+  "task": "quality",
+  "split": "val",
+  "version": "quality-5-exploratory-v1",
+  "model_sha256": "f7509935b26b75e2faa6783723d99138855a5e69a8ccbfb68000e2f4584a72a1",
+  "manifest_sha256": "e7b05debc31cabbf4f5b84b3ae0a452c4bc10b32a9cba732ce3351722b513044",
+  "provisional_groups": true,
+  "samples": 372,
+  "seconds_per_image_including_io": 0.023832350849462367,
+  "labels": [
+    "fresh",
+    "rotten"
+  ],
+  "confusion_matrix": [
+    [
+      174,
+      1
+    ],
+    [
+      5,
+      192
+    ]
+  ],
+  "report": {
+    "fresh": {
+      "precision": 0.9720670391061452,
+      "recall": 0.9942857142857143,
+      "f1-score": 0.983050847457627,
+      "support": 175.0
+    },
+    "rotten": {
+      "precision": 0.9948186528497409,
+      "recall": 0.9746192893401016,
+      "f1-score": 0.9846153846153846,
+      "support": 197.0
+    },
+    "accuracy": 0.9838709677419355,
+    "macro avg": {
+      "precision": 0.9834428459779431,
+      "recall": 0.984452501812908,
+      "f1-score": 0.9838331160365058,
+      "support": 372.0
+    },
+    "weighted avg": {
+      "precision": 0.9841156087499311,
+      "recall": 0.9838709677419355,
+      "f1-score": 0.983879379232031,
+      "support": 372.0
+    }
+  },
+  "by_fruit": {
+    "apple": {
+      "fresh": {
+        "precision": 0.8571428571428571,
+        "recall": 1.0,
+        "f1-score": 0.923076923076923,
+        "support": 12.0
+      },
+      "rotten": {
+        "precision": 1.0,
+        "recall": 0.7142857142857143,
+        "f1-score": 0.8333333333333333,
+        "support": 7.0
+      },
+      "accuracy": 0.8947368421052632,
+      "macro avg": {
+        "precision": 0.9285714285714286,
+        "recall": 0.8571428571428572,
+        "f1-score": 0.8782051282051282,
+        "support": 19.0
+      },
+      "weighted avg": {
+        "precision": 0.9097744360902255,
+        "recall": 0.8947368421052632,
+        "f1-score": 0.8900134952766531,
+        "support": 19.0
+      }
+    },
+    "banana": {
+      "fresh": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 13.0
+      },
+      "rotten": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 8.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 21.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 21.0
+      }
+    },
+    "orange": {
+      "fresh": {
+        "precision": 0.8571428571428571,
+        "recall": 0.9230769230769231,
+        "f1-score": 0.888888888888889,
+        "support": 13.0
+      },
+      "rotten": {
+        "precision": 0.8333333333333334,
+        "recall": 0.7142857142857143,
+        "f1-score": 0.7692307692307692,
+        "support": 7.0
+      },
+      "accuracy": 0.85,
+      "macro avg": {
+        "precision": 0.8452380952380952,
+        "recall": 0.8186813186813187,
+        "f1-score": 0.829059829059829,
+        "support": 20.0
+      },
+      "weighted avg": {
+        "precision": 0.8488095238095237,
+        "recall": 0.85,
+        "f1-score": 0.847008547008547,
+        "support": 20.0
+      }
+    },
+    "mango": {
+      "fresh": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 103.0
+      },
+      "rotten": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 134.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 237.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 237.0
+      }
+    },
+    "dragon_fruit": {
+      "fresh": {
+        "precision": 0.9714285714285714,
+        "recall": 1.0,
+        "f1-score": 0.9855072463768115,
+        "support": 34.0
+      },
+      "rotten": {
+        "precision": 1.0,
+        "recall": 0.975609756097561,
+        "f1-score": 0.9876543209876543,
+        "support": 41.0
+      },
+      "accuracy": 0.9866666666666667,
+      "macro avg": {
+        "precision": 0.9857142857142858,
+        "recall": 0.9878048780487805,
+        "f1-score": 0.9865807836822329,
+        "support": 75.0
+      },
+      "weighted avg": {
+        "precision": 0.987047619047619,
+        "recall": 0.9866666666666667,
+        "f1-score": 0.9866809804974056,
+        "support": 75.0
+      }
+    }
+  }
+}

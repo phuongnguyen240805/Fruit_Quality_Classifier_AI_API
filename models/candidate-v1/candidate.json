@@ -1,0 +1,46 @@
+{
+  "fruit": {
+    "path": "fruit.keras",
+    "version": "fruit-5-exploratory-v1",
+    "labels": [
+      "apple",
+      "banana",
+      "orange",
+      "mango",
+      "dragon_fruit"
+    ],
+    "input_size": [
+      224,
+      224
+    ],
+    "preprocessing": "raw_rgb",
+    "review_required": true,
+    "model_sha256": "41939c4cfe326eb087ddb440b2fc72a88fd83d3542339699afdf65b2e59a1435",
+    "manifest_sha256": "e7b05debc31cabbf4f5b84b3ae0a452c4bc10b32a9cba732ce3351722b513044",
+    "provisional_groups": true
+  },
+  "quality": {
+    "path": "quality.keras",
+    "version": "quality-5-exploratory-v1",
+    "labels": [
+      "fresh",
+      "rotten"
+    ],
+    "input_size": [
+      224,
+      224
+    ],
+    "preprocessing": "raw_rgb",
+    "review_required": true,
+    "model_sha256": "f7509935b26b75e2faa6783723d99138855a5e69a8ccbfb68000e2f4584a72a1",
+    "manifest_sha256": "e7b05debc31cabbf4f5b84b3ae0a452c4bc10b32a9cba732ce3351722b513044",
+    "provisional_groups": true,
+    "supported_fruits": [
+      "apple",
+      "banana",
+      "orange",
+      "mango",
+      "dragon_fruit"
+    ]
+  }
+}
