@@ -1,9 +1,9 @@
 # Fruit Quality Classifier — AI API và huấn luyện năm loại
 
-Nhánh: `codex/fruit-quality-expansion`.
+Nhánh sử dụng: `main`.
 Mục tiêu: `apple`, `banana`, `orange`, `mango`, `dragon_fruit`, cùng phân loại chất lượng `fresh`/`rotten`.
 
-**Trạng thái phục vụ mặc định:** hai H5 cũ, ba loại táo/chuối/cam; preprocessing và hiệu năng chưa được xác minh lại. Mọi kết quả cần người kiểm tra xác nhận. Không gán nhãn hoặc phần trăm theo tên file, màu ảnh hay lựa chọn của người dùng.
+**Mặc định đã đóng gói mô hình năm loại** tại `models/candidate-v1`: clone repo là có hai file `.keras`, metadata nhãn và checksum (tổng khoảng 19 MB, không cần Git LFS). Docker và Python dùng bộ này mặc định. Mọi kết quả cần người kiểm tra xác nhận. Không gán nhãn hoặc phần trăm theo tên file, màu ảnh hay lựa chọn của người dùng.
 
 ## Runtime
 
@@ -98,10 +98,15 @@ Training CI and Docker use Python 3.11: Keras 2.16 random seed initialization us
 
 Hai mô hình ứng viên năm loại đã train và qua kiểm thử suy luận/Grad-CAM trên Linux. Xem `reports/exploratory-v1/README.md` và JSON metrics để biết kết quả từng loại, hạn chế nhóm ảnh và checksum.
 
-Cài artifact bằng `python -m training.install_candidate <archive.zip>`. Chạy thử API riêng:
+Mô hình v1 đã có trong Git, không cần cài artifact. Installer chỉ dành cho phục hồi v1 vào thư mục mới. Chạy API riêng:
 
 ```
 docker compose -f docker-compose.yml -f docker-compose.candidate.yml up --build -d
 ```
 
-Chế độ này bật mô hình thăm dò có yêu cầu xác nhận; `models/legacy.json` vẫn là mặc định nếu không dùng override.
+Chế độ này bật mô hình thăm dò có yêu cầu xác nhận; Override vẫn được giữ cho lệnh cũ; mặc định hiện đã dùng `models/candidate-v1/candidate.json`.
+
+
+## Trọng số trong Git
+
+Chỉ hai model v1 đã kiểm tra checksum được theo dõi tại models/candidate-v1. Model huấn luyện mới vẫn bị .gitignore loại trừ. Hai model v1 được huấn luyện từ dữ liệu có nguồn/giấy phép ghi trong docs/DATA_SOURCES.md; giữ review_required=true và các báo cáo giới hạn dữ liệu. Muốn dùng H5 cũ, đặt MODEL_CONFIG=/app/models/legacy.json trong container (hoặc đường dẫn tương ứng khi chạy Python).

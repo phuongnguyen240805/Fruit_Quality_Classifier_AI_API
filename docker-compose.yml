@@ -4,7 +4,7 @@ services:
     ports:
       - "127.0.0.1:5000:5000"
     environment:
-      MODEL_CONFIG: /app/models/legacy.json
+      MODEL_CONFIG: /app/models/candidate-v1/candidate.json
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/api/health', timeout=10)"]

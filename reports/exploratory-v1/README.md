@@ -30,7 +30,7 @@ Recall mẫu hỏng theo loại:
 
 ## Chạy thử bằng artifact đã xác minh
 
-Tải artifact `five-fruit-exploratory-models-and-evidence` từ run trên (artifact có thời hạn). Trong repo AI:
+**Trọng số v1 hiện đã được commit vào `models/candidate-v1`**, clone repo là có sẵn và được chọn mặc định. Không cần tải artifact hoặc chạy installer. Artifact cũ chỉ là bản lưu có thời hạn; khi cần phục hồi ZIP vào thư mục mới có thể dùng:
 
 ```
 python -m training.install_candidate path/to/five-fruit-candidates.zip
@@ -43,4 +43,4 @@ SHA-256 artifact:
 
 Với bản workspace hiện tại, hai model đã được cài tại `models/candidate-v1`. Để bật trong môi trường demo Docker, dùng compose override được cung cấp. Giao diện web tự đọc phạm vi năm loại từ API; vẫn lưu phiên bản và bắt buộc xác nhận.
 
-Artifact không được commit vào Git. Pipeline và nguồn dữ liệu có thể tái lập; khi train lại phải có phiên bản/checksum mới và không dùng installer khóa checksum v1 cho artifact khác.
+ZIP artifact không được commit; hai trọng số đã xác minh cùng metadata và metrics được commit trực tiếp vào Git. Pipeline và nguồn dữ liệu có thể tái lập; khi train lại phải có phiên bản/checksum mới và không dùng installer khóa checksum v1 cho artifact khác.

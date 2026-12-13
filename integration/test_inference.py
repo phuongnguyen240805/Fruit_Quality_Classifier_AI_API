@@ -1,6 +1,8 @@
 """Real TensorFlow smoke tests, separate from dependency-free contract tests."""
 from io import BytesIO
 from pathlib import Path
+import os
+from unittest.mock import patch
 import unittest
 import numpy as np
 from PIL import Image
@@ -9,9 +11,16 @@ import tensorflow as tf
 
 
 class InferenceTests(unittest.TestCase):
+    def setUp(self):
+        engine._models = None
+
+    def tearDown(self):
+        engine._models = None
+
     def test_legacy_models_load_and_produce_real_scores_and_gradcam(self):
         path = Path(__file__).resolve().parents[1] / 'data/Fruit_category/apple/download.jpg'
-        result = engine.predict(path.read_bytes())
+        with patch.dict(os.environ, {'MODEL_CONFIG': str(Path(__file__).resolve().parents[1] / 'models/legacy.json')}):
+            result = engine.predict(path.read_bytes())
         self.assertEqual(set(result['fruit_predictions']), {'apple', 'banana', 'orange'})
         self.assertAlmostEqual(sum(result['fruit_predictions'].values()), 100, places=1)
         self.assertAlmostEqual(sum(result['quality_predictions'].values()), 100, places=1)
@@ -28,7 +37,21 @@ class InferenceTests(unittest.TestCase):
     def test_unsupported_crop_fails_without_fabricated_confidence(self):
         image = Image.new('RGB', (32, 32), 'red'); stream = BytesIO(); image.save(stream, format='PNG')
         with self.assertRaises(ValueError):
-            engine.predict(stream.getvalue(), 'mango')
+            engine.predict(stream.getvalue(), 'tomato')
+
+    def test_bundled_default_loads_five_fruits_and_produces_gradcam(self):
+        with patch.dict(os.environ):
+            os.environ.pop('MODEL_CONFIG', None)
+            capabilities = engine.capabilities()
+            self.assertEqual(set(capabilities['supported_fruits']), {'apple', 'banana', 'orange', 'mango', 'dragon_fruit'})
+            for fruit in ('mango', 'dragon_fruit'):
+                image = Image.new('RGB', (64, 64), 'green')
+                stream = BytesIO(); image.save(stream, format='PNG')
+                result = engine.predict(stream.getvalue(), fruit)
+                self.assertEqual(len(result['fruit_predictions']), 5)
+                self.assertTrue(result['review_required'])
+                self.assertEqual(result['heatmap_target'], result['quality_status'])
+                self.assertTrue(result['heatmap_image'].startswith('data:image/png;base64,'))
 
     def test_preprocessing_scales_only_when_declared(self):
         image = Image.new('RGB', (32, 32), 'white')
