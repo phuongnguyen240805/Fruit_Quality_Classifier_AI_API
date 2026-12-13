@@ -76,7 +76,7 @@ def prepare_image(pil_image, spec):
     return np.expand_dims(values, 0)
 
 
-def img_to_base64(pil_image, max_size=(400, 400)):
+def img_to_base64(pil_image, max_size=(800, 800)):
     image = pil_image.copy()
     image.thumbnail(max_size, Image.Resampling.LANCZOS)
     buf = BytesIO()
@@ -84,7 +84,7 @@ def img_to_base64(pil_image, max_size=(400, 400)):
     return base64.b64encode(buf.getvalue()).decode('ascii')
 
 
-def generate_gradcam(values, model, spec, target_label, original, alpha=.45):
+def generate_gradcam(values, model, spec, target_label, original, alpha=.65):
     conv = next((layer for layer in reversed(model.layers)
                  if isinstance(layer, (tf.keras.layers.Conv2D, tf.keras.layers.SeparableConv2D))), None)
     if conv is None:
@@ -104,14 +104,19 @@ def generate_gradcam(values, model, spec, target_label, original, alpha=.45):
     heatmap = tf.nn.relu(tf.reduce_sum(features[0] * weights, axis=-1))
     heatmap = tf.math.divide_no_nan(heatmap, tf.reduce_max(heatmap)).numpy()
     image = original.copy()
-    image.thumbnail((400, 400), Image.Resampling.LANCZOS)
+    image.thumbnail((800, 800), Image.Resampling.LANCZOS)
     heat = Image.fromarray(np.uint8(heatmap * 255)).resize(image.size, Image.Resampling.BILINEAR)
     intensity = np.asarray(heat, dtype=np.float32) / 255
-    color = np.zeros((*intensity.shape, 3), dtype=np.uint8)
-    color[:, :, 0] = 255
-    color[:, :, 1] = np.uint8((1 - intensity) * 180)
-    blend = intensity[:, :, None] * alpha
-    overlay = np.uint8(np.asarray(image) * (1 - blend) + color * blend)
+    # Jet-like scale: blue (low contribution), cyan/green, yellow, red (high).
+    # The scale only visualizes the computed Grad-CAM; it never modifies scores.
+    color = np.stack([
+        np.clip(1.5 - np.abs(4 * intensity - 3), 0, 1),
+        np.clip(1.5 - np.abs(4 * intensity - 2), 0, 1),
+        np.clip(1.5 - np.abs(4 * intensity - 1), 0, 1),
+    ], axis=-1) * 255
+    if not np.any(heatmap > 0):
+        return img_to_base64(image)
+    overlay = np.uint8(np.asarray(image) * (1 - alpha) + color * alpha)
     return img_to_base64(Image.fromarray(overlay))
 
 

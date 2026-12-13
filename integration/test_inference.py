@@ -1,5 +1,6 @@
 """Real TensorFlow smoke tests, separate from dependency-free contract tests."""
 from io import BytesIO
+import base64
 from pathlib import Path
 import os
 from unittest.mock import patch
@@ -71,6 +72,21 @@ class InferenceTests(unittest.TestCase):
         fresh = engine.generate_gradcam(values, model, spec, 'fresh', image)
         rotten = engine.generate_gradcam(values, model, spec, 'rotten', image)
         self.assertNotEqual(fresh, rotten)
+
+    def test_gradcam_overlay_keeps_prediction_and_increases_display_resolution(self):
+        inputs = tf.keras.Input((32, 32, 3))
+        conv = tf.keras.layers.Conv2D(2, 3, activation='relu', kernel_initializer='ones')(inputs)
+        output = tf.keras.layers.Dense(2, activation='softmax')(tf.keras.layers.GlobalAveragePooling2D()(conv))
+        model = tf.keras.Model(inputs, output)
+        values = np.random.default_rng(42).random((1, 32, 32, 3)).astype(np.float32)
+        before = model(values, training=False).numpy().copy()
+        image = Image.new('RGB', (1200, 900), 'white')
+        spec = {'labels': ['fresh', 'rotten']}
+        label = spec['labels'][int(before.argmax())]
+        rendered = engine.generate_gradcam(values, model, spec, label, image)
+        with Image.open(BytesIO(base64.b64decode(rendered))) as overlay:
+            self.assertEqual(overlay.size, (800, 600))
+        np.testing.assert_array_equal(before, model(values, training=False).numpy())
 
 
 if __name__ == '__main__':
